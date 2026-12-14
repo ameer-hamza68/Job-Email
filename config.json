@@ -1,0 +1,39 @@
+{
+  "feedUrl": "https://raw.githubusercontent.com/AbdullahHAK/jobless/main/frontend/data/jobs.json",
+  "filters": {
+    "titleIncludes": [
+      "intern",
+      "internship",
+      "trainee",
+      "associate",
+      "junior",
+      "graduate",
+      "software engineer",
+      "developer",
+      "full stack",
+      "fullstack",
+      "mern",
+      "react",
+      "node",
+      "ai",
+      "ml",
+      "machine learning",
+      "python"
+    ],
+    "titleExcludes": [
+      "senior",
+      "sr.",
+      "principal",
+      "lead",
+      "manager",
+      "director",
+      "head of",
+      "architect"
+    ],
+    "locationIncludes": [
+      "lahore",
+      "remote"
+    ]
+  },
+  "customSites": []
+}
