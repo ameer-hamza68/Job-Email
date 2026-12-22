@@ -1,6 +1,6 @@
 # Job Alert
 
-Emails you when a software house posts a new job. Runs free on GitHub Actions every 6 hours.
+Emails you when a software house posts a new job. Runs free on GitHub Actions twice a day (around 12 AM and 12 PM Pakistan time), even when there is nothing new.
 
 Job data for 50+ Pakistani companies comes from the open-source (MIT)
 [AbdullahHAK/jobless](https://github.com/AbdullahHAK/jobless) feed, which updates daily.

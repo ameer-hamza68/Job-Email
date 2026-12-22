@@ -77,16 +77,17 @@ if (firstRun) {
   };
 } else if (fresh.length) {
   mail = buildEmail(fresh);
+} else {
+  const warnings = problems.length ? ` Warnings: ${problems.join("; ")}` : "";
+  mail = { subject: "No new jobs", text: `No new jobs matching your filters since the last check.${warnings}` };
 }
 
-if (mail) {
-  const transport = nodemailer.createTransport({
-    service: "gmail",
-    auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
-  });
-  await transport.sendMail({ from: `Job Alert <${GMAIL_USER}>`, to: ALERT_TO || GMAIL_USER, ...mail });
-  console.log("Email sent:", mail.subject);
-}
+const transport = nodemailer.createTransport({
+  service: "gmail",
+  auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+});
+await transport.sendMail({ from: `Job Alert <${GMAIL_USER}>`, to: ALERT_TO || GMAIL_USER, ...mail });
+console.log("Email sent:", mail.subject);
 
 // Saved only after the email succeeds, so a failed send is retried next run.
 const today = new Date().toISOString().slice(0, 10);
